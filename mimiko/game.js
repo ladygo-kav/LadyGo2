@@ -93,6 +93,6 @@ if(t.id==="resetSave"){if(confirm("Удалить весь прогресс Mimi
 });
 document.addEventListener("change",e=>{if(e.target.id==="voiceToggle"){state.voice=e.target.checked;save()}if(e.target.id==="soundCheck"){state.sound=e.target.checked;save()}if(e.target.id==="rateControl"){state.voiceRate=Number(e.target.value);save()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="chatInput")$("sendChat")?.click();if(e.key==="Enter"&&e.target&&e.target.id==="answer")document.querySelector("[data-check-math]")?.click()});
-renderPicker();if(state.pet){$("welcome").classList.add("hidden");$("game").classList.remove("hidden");state=clampTick(state,Date.now());render();say("С возвращением! Я скучал.")}else save();
+renderPicker();$("petArt")?.addEventListener("click",()=>{const lines=["Давай немного поиграем?","Мне так нравится наш дом.","Погладь меня ещё раз!","Я рад, что ты рядом.","Посмотри, как я умею прыгать!"];say(lines[Math.floor(Math.random()*lines.length)])});if(state.pet){$("welcome").classList.add("hidden");$("game").classList.remove("hidden");state=clampTick(state,Date.now());render();say("С возвращением! Я скучал.")}else save();
 setInterval(()=>{if(state.pet){state=clampTick(state,Date.now());render()}},60000);
 })(typeof window!=="undefined"?window:globalThis);
