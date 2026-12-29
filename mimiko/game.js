@@ -69,7 +69,7 @@ if(t.id==="sendChat"){const input=$("chatInput"),q=input.value.trim();if(q){cons
 if(t.id==="voiceChat"){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("chatLog").textContent="Голосовой ввод не поддерживается этим браузером. Можно написать сообщение.";return}const rec=new SR();rec.lang="ru-RU";rec.onresult=ev=>{$("chatInput").value=ev.results[0][0].transcript;$("sendChat").click()};rec.onerror=()=>{$("chatLog").textContent="Не удалось распознать речь. Проверь разрешение микрофона."};rec.start()}
 if(t.id==="soundToggle"){state.sound=!state.sound;t.textContent=state.sound?"♫":"♪";save()}
 });
-$("chatInput")?.addEventListener("keydown",e=>{if(e.key==="Enter")$("sendChat")?.click()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="chatInput")$("sendChat")?.click()});
 renderPicker();if(state.pet){$("welcome").classList.add("hidden");$("game").classList.remove("hidden");state=clampTick(state,Date.now());render();say("С возвращением! Я скучал!")}else save();
 setInterval(()=>{if(state.pet){state=clampTick(state,Date.now());render()}},60000);
 })(typeof window!=="undefined"?window:globalThis);

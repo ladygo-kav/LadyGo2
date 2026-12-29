@@ -25,6 +25,10 @@ jobs:
         run: npm install
       - name: Run tests
         run: npm test
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html styles.css game.js manifest.webmanifest www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
