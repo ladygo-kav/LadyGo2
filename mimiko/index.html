@@ -2,26 +2,26 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f1e7"><meta name="description" content="Mimiko — твой питомец, твой маленький мир.">
+<meta name="theme-color" content="#e9eee5"><meta name="description" content="Mimiko — живой мир и твой виртуальный питомец.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
 <title>Mimiko — твой маленький мир</title>
 </head>
 <body>
 <div class="app-shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Mimiko"><span class="brand-mark">m</span><span>Mimiko<small>твой маленький мир</small></span></a><div class="wallet"><span>🪙 <b id="coins">120</b></span><span>💎 <b id="gems">5</b></span></div><button class="icon-btn" id="soundToggle" aria-label="Звук">♫</button></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Mimiko"><span class="brand-mark">m</span><span>Mimiko<small>твой маленький мир</small></span></a><div class="wallet"><span>МОНЕТЫ <b id="coins">120</b></span><span>КРИСТАЛЛЫ <b id="gems">5</b></span></div><button class="icon-btn" id="soundToggle" aria-label="Звук" title="Звук">ЗВУК ВКЛ</button><button class="icon-btn" id="settingsBtn" aria-label="Настройки">НАСТРОЙКИ</button></header>
 <main id="app">
-<section class="welcome" id="welcome"><div class="welcome-copy"><span class="eyebrow">МИР, ГДЕ ТЕБЯ ЖДУТ</span><h1>Выбери друга<br>на каждый день</h1><p>Заботься, играй, наряжай и создавай уютный дом вместе.</p></div><div class="pet-picker" id="petPicker"></div><label class="name-field">Имя питомца<input id="petName" maxlength="16" placeholder="Например, Пушок"></label><button class="primary wide" id="adoptBtn">Забрать домой <span>→</span></button></section>
+<section class="welcome" id="welcome"><div class="welcome-copy"><span class="eyebrow">ТВОЙ ЖИВОЙ МАЛЕНЬКИЙ МИР</span><h1>Выбери друга<br>на каждый день</h1><p>Заботься о питомце, играй, открывай новые комнаты и создавай свой уютный дом.</p></div><div class="pet-picker" id="petPicker"></div><label class="name-field">Имя питомца<input id="petName" maxlength="16" placeholder="Например, Пушок"></label><button class="primary wide" id="adoptBtn">Забрать домой <span>→</span></button></section>
 <section class="game hidden" id="game">
-<div class="scene-head"><div><span class="eyebrow" id="roomEyebrow">МОЙ ДОМ</span><h1 id="roomTitle">Гостиная</h1></div><button class="soft-btn" id="changePet">♡ Питомец</button></div>
-<div class="room-scene" id="roomScene"><div class="window-glow"></div><div class="scene-decor decor-left">🪴</div><div class="scene-decor decor-right">☀️</div><div class="pet-stage"><div class="pet-bubble" id="petBubble">Привет!</div><div class="pet-art" id="petArt">🐱</div><div class="pet-name" id="activePetName">Пушок</div><div class="pet-mood" id="petMood">✨ Счастлив</div></div><div class="floor"></div></div>
+<div class="scene-head"><div><span class="eyebrow" id="roomEyebrow">МОЙ ДОМ</span><h1 id="roomTitle">Гостиная</h1></div><button class="soft-btn" id="changePet">Сменить питомца</button></div>
+<div class="room-scene" id="roomScene"><div class="window-glow"></div><div class="plant-prop" aria-hidden="true"><i></i><i></i><i></i></div><div class="sun-prop" aria-hidden="true"></div><div class="pet-stage"><div class="pet-bubble" id="petBubble">Привет!</div><div class="pet-art" id="petArt"></div><div class="pet-name" id="activePetName">Пушок</div><div class="pet-mood" id="petMood">Счастлив</div></div><div class="floor"></div><div class="scene-shadow"></div></div>
 <div class="stats" id="stats"></div>
-<div class="quick-actions"><button data-care="feed"><span>🍓</span>Покормить</button><button data-care="play"><span>🧸</span>Поиграть</button><button data-care="wash"><span>🫧</span>Помыть</button><button data-care="sleep"><span>🌙</span>Уложить</button><button data-care="heal"><span>💗</span>Лечить</button></div>
+<div class="quick-actions"><button data-care="feed"><span class="action-art food-art"></span>Покормить</button><button data-care="play"><span class="action-art toy-art"></span>Поиграть</button><button data-care="wash"><span class="action-art bath-art"></span>Помыть</button><button data-care="sleep"><span class="action-art sleep-art"></span>Уложить</button><button data-care="heal"><span class="action-art care-art"></span>Лечить</button></div>
 <nav class="room-nav" id="roomNav"></nav>
-<div class="bottom-actions"><button class="soft-btn" data-panel="games">🎮 Игры</button><button class="soft-btn" data-panel="shop">🛍 Магазин</button><button class="soft-btn" data-panel="wardrobe">👒 Гардероб</button><button class="soft-btn" data-panel="chat">💬 Поговорить</button></div>
+<div class="bottom-actions"><button class="soft-btn" data-panel="games">Игры</button><button class="soft-btn" data-panel="shop">Магазин</button><button class="soft-btn" data-panel="wardrobe">Гардероб</button><button class="soft-btn" data-panel="chat">Поговорить</button><button class="soft-btn" data-panel="settings">Настройки</button></div>
 <section class="panel hidden" id="panel"></section>
 </section>
 </main>
-<footer>Сохраняется автоматически на этом устройстве · <span id="saveState">готово</span></footer>
+<footer>Прогресс сохраняется автоматически · <span id="saveState">готово</span></footer>
 </div>
 <script src="./game.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
